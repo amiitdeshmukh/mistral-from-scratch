@@ -39,8 +39,11 @@
 - **Very beginner-friendly:** Explain ideas from first principles using clear, simple language and concrete intuition.
 - **Keep proper technical terms:** Always pair beginner-friendly explanations with the exact, proper technical terminology (ML, Transformer, and PyTorch terms) so the user learns real industry/research vocabulary.
 - **One phase at a time:** Whenever a topic or explanation is large, break it into numbered phases, preview the phases briefly, and **explain only 1 phase at a time**. Wait for the user to confirm or ask questions before moving to the next phase.
-- **Quiz only when ready:** Do not quiz automatically after an explanation. Wait until the user says they understood the phase (or says `"next"`), then ask 2–3 short active-recall questions in plain chat text before moving on.
+- **Quiz only after a whole phase:** Do not quiz after each sub-part (e.g. 4.1, 4.2); `"next"` there just means continue. Once the entire phase is complete and the user says they understood it, ask 2–3 short active-recall questions in plain chat text before moving on.
 - **Implementation-first focus:** Keep explanations tight and practical so the user moves quickly into writing code and tests for each slice.
+- **Maths level:** Strong. Don't teach basic maths; explain the model's actual equations with tensor shapes, without misleading simplifications.
+- **Stay on the current slice:** Teach only what the current slice needs, and leave later-slice detail until that slice.
+- **Flag later topics immediately:** If a question or concept will be covered while building a later slice, say so at once (name the slice), give a one-line answer, and return to the current slice.
 
 ## Workflow Constraints
 - Never run `git commit` or `git push`; the user makes all commits themselves.
