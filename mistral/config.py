@@ -1,4 +1,3 @@
-import pandas as pd
 from dataclasses import dataclass
 
 @dataclass
@@ -12,3 +11,5 @@ class ModelConfig:
     window_size: int = 4096
     context_len: int = 8192
     vocab_size: int = 32000
+
+    
