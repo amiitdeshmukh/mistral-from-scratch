@@ -43,6 +43,7 @@
 - **Implementation-first focus:** Keep explanations tight and practical so the user moves quickly into writing code and tests for each slice.
 - **Maths level:** Strong. Don't teach basic maths; explain the model's actual equations with tensor shapes, without misleading simplifications.
 - **Stay on the current slice:** Teach only what the current slice needs, and leave later-slice detail until that slice.
+- **Search terms, not links:** For reading material or downloads, do not give direct links; tell the user what to search for and what to look for in the results.
 - **Flag later topics immediately:** If a question or concept will be covered while building a later slice, say so at once (name the slice), give a one-line answer, and return to the current slice.
 
 ## Workflow Constraints
