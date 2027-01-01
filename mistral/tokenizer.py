@@ -5,7 +5,12 @@ class Tokenizer():
         self.model_processor=sentencepiece.SentencePieceProcessor(model_file=path)
 
     def encode(self, text):
-        return self.model_processor.encode(text)
+        encoded= self.model_processor.encode(text)
+        encoded= [self.model_processor.bos_id()] + encoded
+        return encoded
+
+    def decode(self, encoded: list):
+        return self.model_processor.decode(encoded)
 
 tok=Tokenizer("checkpoints/tokenizer.model")
 
