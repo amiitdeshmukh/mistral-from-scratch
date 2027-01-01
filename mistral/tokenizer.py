@@ -11,7 +11,3 @@ class Tokenizer():
 
     def decode(self, encoded: list):
         return self.model_processor.decode(encoded)
-
-tok=Tokenizer("checkpoints/tokenizer.model")
-
-print(tok.encode("Hi I am Amit"))
