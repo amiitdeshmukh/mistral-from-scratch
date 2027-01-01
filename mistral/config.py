@@ -12,4 +12,8 @@ class ModelConfig:
     context_len: int = 8192
     vocab_size: int = 32000
 
-    
+    def __post_init__(self):
+        if(self.n_heads*self.head_dim!=self.dim):
+            raise ValueError("The model dimension must equal the number of attention heads multiplied by the head dimension.")
+        if(self.n_heads%self.n_kv_heads!=0):
+            raise ValueError("The number of attention heads must be evenly divisible by the number of key/value heads.")
