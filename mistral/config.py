@@ -12,6 +12,7 @@ class ModelConfig:
     context_len: int = 8192
     vocab_size: int = 32000
     norm_eps: float = 1e-5
+    rope_theta: float = 10000.0
 
     def __post_init__(self):
         if(self.n_heads*self.head_dim!=self.dim):
