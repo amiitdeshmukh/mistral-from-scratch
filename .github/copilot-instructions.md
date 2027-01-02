@@ -41,6 +41,7 @@
 - **One phase at a time:** Whenever a topic or explanation is large, break it into numbered phases, preview the phases briefly, and **explain only 1 phase at a time**. Wait for the user to confirm or ask questions before moving to the next phase.
 - **Quiz only after a whole phase:** Do not quiz after each sub-part (e.g. 4.1, 4.2); `"next"` there just means continue. Once the entire phase is complete and the user says they understood it, ask 2–3 short active-recall questions in plain chat text before moving on.
 - **Implementation-first focus:** Keep explanations tight and practical so the user moves quickly into writing code and tests for each slice.
+- **Explain before asking:** Before asking the user to use any function or formula, explain what it does internally, with a step-by-step worked calculation and why it is needed. Only then say what to write.
 - **Maths level:** Strong. Don't teach basic maths; explain the model's actual equations with tensor shapes, without misleading simplifications.
 - **Stay on the current slice:** Teach only what the current slice needs, and leave later-slice detail until that slice.
 - **Search terms, not links:** For reading material or downloads, do not give direct links; tell the user what to search for and what to look for in the results.
