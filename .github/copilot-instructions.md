@@ -42,6 +42,8 @@
 - **Quiz only after a whole phase:** Do not quiz after each sub-part (e.g. 4.1, 4.2); `"next"` there just means continue. Once the entire phase is complete and the user says they understood it, ask 2–3 short active-recall questions in plain chat text before moving on.
 - **Implementation-first focus:** Keep explanations tight and practical so the user moves quickly into writing code and tests for each slice.
 - **Explain before asking:** Before asking the user to use any function or formula, explain what it does internally, with a step-by-step worked calculation and why it is needed. Only then say what to write.
+- **Real data over toys:** Explain with the model's real shapes and data, showing every step of the path with nothing skipped. Use tiny toy numbers only when asked.
+- **Always give a legend:** Whenever a variable or symbol appears in a formula or code, list what each one means and its shape.
 - **Maths level:** Strong. Don't teach basic maths; explain the model's actual equations with tensor shapes, without misleading simplifications.
 - **Stay on the current slice:** Teach only what the current slice needs, and leave later-slice detail until that slice.
 - **Search terms, not links:** For reading material or downloads, do not give direct links; tell the user what to search for and what to look for in the results.

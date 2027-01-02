@@ -1,4 +1,5 @@
 import torch
+import torch.nn as nn
 from mistral.config import ModelConfig
 
 def get_scores(Q, K):
@@ -38,3 +39,29 @@ def attention(q, k, v):
 
     # weights  @  V        =   output
     # (L × L)    (L × 128)     (L × 128)
+
+
+
+
+
+class GroupedQueryAttention(nn.Module):
+    def __init__(self, config: ModelConfig):
+        super().__init__()
+        self.wq= nn.Linear(config.dim, config.n_heads*config.head_dim, bias=False)          # create table of dimention (4096 x 4096) filled with random values
+        self.wk= nn.Linear(config.dim, config.n_kv_heads*config.head_dim, bias=False)
+        self.wv= nn.Linear(config.dim, config.n_kv_heads*config.head_dim, bias=False)
+        self.n_heads= config.n_heads
+        self.n_kv_heads= config.n_kv_heads
+        self.head_dim= config.head_dim
+
+    def forward(self, y):
+        q=self.wq(y)         # give y to wq, and wq multiplies it with its table.
+        k=self.wk(y) 
+        v=self.wv(y) 
+
+        L=y.shape[0]
+        q=q.view(L, self.n_heads, self.head_dim)       # Before: (4, 4096), 4 words with one long row each ------  # After q.view(4, 32, 128), each row is read in chunks of 128
+        k=k.view(L, self.n_kv_heads, self.head_dim)
+        v=v.view(L, self.n_kv_heads, self.head_dim)
+
+        return q, k, v

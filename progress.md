@@ -41,3 +41,30 @@
 **Next step**
 - Slice 3, Phase 2: RMSNorm. Start by working out the RMS normalisation of `[6, 8]` and comparing it with `[3, 4]`.
 - Add `norm_eps` to the config, then build RMSNorm and write the Slice 3 tests.
+
+## 2027-01-02 (daytime and evening) — Slices 3 to 5 done, Slice 6 started
+
+**Covered**
+- RMSNorm, including that `ε` matters on Mistral's real embedding values.
+- `nn.Module`, `nn.Parameter`, `nn.Linear` and broadcasting.
+- RoPE: pairs, speeds, angles and rotation.
+- Attention: Q/K/V, dot-product scores, √d scaling, causal mask, softmax and mixing V.
+- What the paper claims, how it is tested and what the project will reproduce.
+
+**Built**
+- `mistral/rmsnorm.py`, `mistral/rope.py` and `mistral/attention.py`.
+- `GroupedQueryAttention`: makes Q, K and V and splits them into heads.
+- Tests for embedding, RMSNorm, RoPE and attention (written by Copilot on request).
+- `Animatons/02-rope-speed/`.
+
+**Verified**
+- All 21 tests pass.
+- `attention` matches PyTorch's `scaled_dot_product_attention`.
+- Head shapes are `(4, 32, 128)` for Q and `(4, 8, 128)` for K and V.
+
+**Still confusing**
+- Calling a layer (`self.wq(y)`), `.view`, and broadcasting are worth a short recap.
+
+**Next step**
+- Slice 6: recap `.view`, move heads to the front, apply RoPE to Q and K, share the 8 K/V heads among 32 Q heads, run attention on every head, then join them with `Wo`.
+- `rotate` and `get_scores` currently handle one head; they need to handle all heads.
